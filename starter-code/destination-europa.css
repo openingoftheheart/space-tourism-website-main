@@ -7,10 +7,14 @@ html {font-size: 16px;}
 }
 
 body {
-    background-image: url("/starter-code/assets/destination/background-destination-desktop.jpg");
+    background-image: url("./assets/destination/background-destination-desktop.jpg");
     background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 100vh;
     color: white;
     font-family: "Lato";
+    overflow-x: hidden;
 }
 
 li {
@@ -24,28 +28,31 @@ a {
     display: block;
 }
 
+.logo {margin-right: 1em;}
+
 .nav-line {
     border-bottom: 1px solid hsla(0, 0%, 100%, 0.5);
-    width: 510px;
-    position: absolute;
-    left: 100px;
-    
+    flex: 1;
+    margin-inline: 2em -2em;
+    z-index: 1;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 2em;
-    margin-bottom: 2em;
-    margin-left: 2em;
-    margin-right: 0;
-    position: relative;
+    margin-block: 2em;
+    margin-inline: 2em 0;
 }
 
 .nav-links {
-    padding: 2em 8em 2em 4em;
+    padding-block: 2em;
+    padding-inline: 4em clamp(1em, 30vw, 10em);
     background-color: hsla(0, 0%, 100%, 0.2);
+    backdrop-filter: blur(1em);
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    
 }
 
 .nav-links li {
@@ -80,6 +87,8 @@ a {
     display: flex;
     justify-content: space-around;
     align-items: center;
+    margin-top: 2em;
+    padding-top: 2em;
 }
 
 .destination-header h2 {
@@ -96,11 +105,12 @@ a {
 }
 
 .europa-img img {
-   height: 350px;
+    display: block;
+   /* height: 350px; */
 }
 
 .right-section {
-    width: 400px;
+    /* width: 400px; */
 }
 
 .destination-links {
@@ -150,4 +160,32 @@ a {
 .value {
     font-weight: 800;
     font-size: 1.3rem;
+}
+
+@media (max-width: 991px) {    /*less than or equal to*/
+    body {
+        background-image: url(./assets/destination/background-destination-tablet.jpg);
+    }
+    .navbar{
+        margin-block: 0;
+        padding-block: 0;
+    }
+
+    .nav-line {
+        display: none;
+    }
+
+    .destination-links {justify-content: center;}
+
+    .europa-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dist-time {justify-content: center;}
+
+    .destination-section {
+        margin: 2em auto;
+        flex-direction: column;
+    }
 }

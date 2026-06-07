@@ -51,9 +51,8 @@ a {
 .nav-line {
   flex: 1; /* stretches between logo and nav */
   border-bottom: 1px solid hsla(0, 0%, 100%, 0.5);
-  margin-right: -2em; /* negative margin pulls it inside nav-links */
+  margin-inline: 2em -2em; /* negative margin pulls it inside nav-links */
   z-index: 1;          /* keep it visible above background */
-  margin-left: 2em;
 }
 
 
@@ -138,7 +137,6 @@ p {
     max-width: 42em;
 }
 
-
 .explore-btn {
     width: clamp(180px, 18vw, 220px);
     height: clamp(180px, 18vw, 220px);
@@ -149,7 +147,6 @@ p {
     cursor: pointer;
 }
 
-
 @media (min-width: 1500px) { /*greater than or equal to*/
     .nav-links {
         padding-inline: 5em 20vw;
@@ -158,12 +155,15 @@ p {
     .hero {margin: clamp(6rem, 14vw, 15rem) auto;}
 }
 
-@media (max-width: 800px) {    /*less than or equal to*/
+@media (max-width: 991px) {    /*less than or equal to*/
     .navbar{
         margin-block: 0;
         padding-block: 0;
     }
 
+    .nav-line {
+        display: none;
+    }
 
     .hero {
         flex-direction: column;
