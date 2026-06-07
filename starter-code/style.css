@@ -1,0 +1,247 @@
+html {font-size: 16px;}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-image: url("./assets/home/background-home-desktop.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    color: white;
+    font-family: "Lato";
+    overflow-x: hidden;
+   
+}
+
+
+li {
+    display: inline-block;
+    list-style: none;
+}
+
+
+a {
+    text-decoration: none;
+    color: white;
+    display: block;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2em 0 2em 4em;
+    padding: 1em 0;
+    flex-wrap: nowrap;
+}
+
+
+.logo {margin-right: 1em;}
+.mobile-nav-toggle {display: none;}
+
+
+.nav-line {
+  flex: 1; /* stretches between logo and nav */
+  border-bottom: 1px solid hsla(0, 0%, 100%, 0.5);
+  margin-right: -2em; /* negative margin pulls it inside nav-links */
+  z-index: 1;          /* keep it visible above background */
+  margin-left: 2em;
+}
+
+
+.sr-only {display: none;}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    padding-inline: 4em clamp(1em, 30vw, 10em);
+    padding-block: 2em;
+    background-color: hsla(0, 0%, 100%, 0.1);
+    backdrop-filter: blur(1em);
+    position: relative;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+
+.nav-links li {
+    margin-right: 2em;
+    font-family: "Cinzel";
+    text-transform: uppercase;
+    position: relative;
+}
+
+
+/* underline effect */
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  bottom: -32px;    /* sits at bottom of li (navbar edge) */
+  left: 0; /*anchor underline to the left*/
+  width: 100%;
+  height: 3px;        /* thickness of the line */
+  background: white;  /* line color */
+  transform: scaleX(0); /* hidden initially */
+  transform-origin: center; /*transform animation starts center and expands outward*/
+  transition: transform 0.3s ease;
+}
+
+
+.nav-links li:hover::after {
+  transform: scaleX(1); /* reveal line on hover */
+}
+
+
+.nav-number {
+    font-weight: 700;
+}
+
+
+.hero {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 7rem);
+    margin-top: 5em;
+    padding: 5em clamp(1rem, 4vw, 3rem);
+}
+
+
+.hero-info {
+    width: min(60vw, 32em);
+    max-width: 45em;
+}
+
+
+h1 {
+    font-family: "Cinzel";
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+}
+
+
+.uppercase {font-size: 8rem;}
+
+
+p {
+    font-size: clamp(1rem, 1vw, 1.1rem);
+    line-height: 1.6;
+    max-width: 42em;
+}
+
+
+.explore-btn {
+    width: clamp(180px, 18vw, 220px);
+    height: clamp(180px, 18vw, 220px);
+    border: none;
+    border-radius: 50%;
+    font-family: "Cinzel";
+    font-size: clamp(1.6rem, 1.4vw, 2rem);
+    cursor: pointer;
+}
+
+
+@media (min-width: 1500px) { /*greater than or equal to*/
+    .nav-links {
+        padding-inline: 5em 20vw;
+    } 
+
+    .hero {margin: clamp(6rem, 14vw, 15rem) auto;}
+}
+
+@media (max-width: 800px) {    /*less than or equal to*/
+    .navbar{
+        margin-block: 0;
+        padding-block: 0;
+    }
+
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 560px) {
+    body {
+        background-image: url("./assets/home/background-home-mobile.jpg");
+    }
+
+
+    .logo {margin-block: 1em;}
+
+
+    .nav-line {
+        display: none;
+    }
+
+
+    .nav-links {
+        position: fixed;
+        inset: 0 0 0 30%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: min(30vh, 10em) 2em;
+        gap: 2em;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 350ms ease-out;
+    }
+
+
+    .nav-links[data-visible="true"] {
+        transform: translateX(0%);
+    }
+
+
+    .nav-links li {
+        display: block;
+    }
+
+
+    .hero {
+        flex-direction: column;
+    }
+
+
+    .hero-info {
+        text-align: center;
+        margin-bottom: 1.5em;
+    }
+
+
+    h1 {font-size: 1rem;}
+    .uppercase {font-size: 6rem;}
+
+
+    .mobile-nav-toggle {
+        position: absolute;
+        top: 2em;
+        right: 2em;
+        display: block;
+        width: 2em;
+        aspect-ratio: 1;
+        border: 0;
+        background-color: transparent;
+        background-image: url("./assets/shared/icon-hamburger.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        z-index: 9999;
+    }
+
+
+    .mobile-nav-toggle[aria-expanded="true"] {
+        background-image: url("./assets/shared/icon-close.svg");
+    }
+}
